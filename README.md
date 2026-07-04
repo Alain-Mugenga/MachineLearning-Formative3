@@ -1,10 +1,30 @@
-## Assignment README: Formative 3
+# Machine Learning — Formative 3
 
-This assignment has two independent parts, both implemented from scratch in the
-`EM Algorithm.ipynb` notebook:
+Two independent probabilistic-modelling tasks, both implemented **from scratch** in
+`EM Algorithm.ipynb`:
 
-* **Part 1 — Expectation-Maximization (EM) Algorithm** (Steps 1–11)
-* **Part 2 — Bayesian Probability** (Steps 1–8 of Part 2)
+* **Part 1 — Expectation-Maximization (EM) Algorithm** — fit a mixture of two Gaussians to unlabelled height data.
+* **Part 2 — Bayesian Probability** — apply Bayes' Theorem to IMDb review sentiment.
+
+### Repository Contents
+| File | Description |
+|---|---|
+| `EM Algorithm.ipynb` | The notebook containing both parts. |
+| `GaltonFamilies.csv` | Height dataset used in Part 1. |
+| `imdb.csv` | 50k labelled IMDb reviews used in Part 2 (~63 MB, see [Data Note](#7-data-note)). |
+
+### How to Run
+```bash
+# 1. Install dependencies
+pip install numpy pandas matplotlib jupyter
+
+# 2. Launch the notebook
+jupyter notebook "Formative 3.ipynb"
+
+# 3. Run all cells top to bottom (Part 1 then Part 2)
+```
+> Part 1 uses NumPy/pandas/matplotlib. Part 2 uses the **Python standard library only**.
+> Keep `GaltonFamilies.csv` and `imdb.csv` next to the notebook.
 
 ---
 
