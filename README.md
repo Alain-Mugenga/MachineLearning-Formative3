@@ -117,3 +117,52 @@ negative words well below it.
 ### 7. Data Note
 `imdb.csv` (~63 MB) must sit next to the notebook for Part 2 to run. It is the standard
 IMDb 50k reviews CSV with two columns: `review`, `sentiment`.
+
+---
+ 
+## Part 4: Gradient Descent in Code
+ 
+### 1. Project Overview
+This part converts the Part 3 manual calculations into a working Python
+implementation, so the same gradient descent process can be run for many iterations
+and its convergence visualized.
+ 
+### 2. The Core Problem
+Manually computing gradients by hand does not scale beyond a couple of iterations.
+Here, instead of hand-deriving the partial derivatives of the MSE cost function, we
+let **SciPy numerically estimate the gradient** at each step — the same underlying
+math as Part 3, just computed automatically and at scale.
+ 
+### 3. Implementation Steps
+*   **Prediction**: `ŷ = X·m + b`, computed with NumPy matrix multiplication (not
+    scalar loops), matching the model from Part 3.
+*   **Cost Function**: Mean Squared Error between `ŷ` and `y`.
+*   **Numerical Gradient (SciPy)**: `scipy.optimize.approx_fprime` numerically
+    estimates `∂J/∂m` and `∂J/∂b` by finite differences, rather than hardcoding the
+    hand-derived formulas.
+*   **Update Loop**: `m` and `b` are updated explicitly at every iteration
+    (`m = m - learning_rate * grad_m`), with each step's predictions, cost, gradients,
+    and updated parameters printed — nothing is hidden behind a single `.fit()` call.
+*   **Visualization**: Matplotlib plots (a) how `m` and `b` evolve over iterations,
+    and (b) how the MSE cost decreases over iterations.
+### 4. Key Results
+*   **Convergence**: Starting from the Part 3 initial values, the MSE cost decreases
+    steadily across iterations, confirming the gradients computed by SciPy point in
+    the same error-reducing direction found by hand in Part 3.
+*   **Consistency check with Part 3**: The values of `m`, `b`, and cost printed for
+    iteration 1 in the code match the group's handwritten iteration-1 results from
+    Part 3, validating both the manual math and the code.
+*   **Convergence plots**: `params_over_iterations.png` and
+    `cost_over_iterations.png` visualize this behaviour — `m` and `b` settle toward
+    stable values while the cost curve decreases and flattens.
+### 5. Technologies Used
+*   **NumPy**: Matrix multiplication for predictions and vectorised computation.
+*   **SciPy** (`scipy.optimize.approx_fprime`): Numerical differentiation of the cost
+    function with respect to `m` and `b`.
+*   **Matplotlib**: Visualizing parameter and cost convergence over iterations.
+### 6. How This Ties Back to Part 3
+Part 4 is a direct validation of Part 3: the same model, same initial values, same
+data. Where Part 3 stopped after one hand-computed iteration per group member, Part 4
+runs the identical process for many more iterations, so the presentation can show —
+in real time — that the direction found by hand keeps holding as the model
+converges.
